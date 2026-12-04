@@ -29,7 +29,6 @@ pub fn main() !void {
     while (tree_iterator.next()) |it| {
         const max_s: usize = y - it.key_ptr.*.y;
         for (1..max_s) |s| {
-            std.debug.print("{d}, {d}\n", .{ it.key_ptr.*.x, it.key_ptr.*.y });
             if (trees.contains(.{ .x = it.key_ptr.*.x + s, .y = it.key_ptr.*.y }) and
                 trees.contains(.{ .x = it.key_ptr.*.x, .y = it.key_ptr.*.y + s }) and
                 trees.contains(.{ .x = it.key_ptr.*.x + s, .y = it.key_ptr.*.y + s }))
